@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+wheels/
+.venv/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Storage (user uploads)
+storage/photos/*
+!storage/photos/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

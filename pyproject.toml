@@ -1,0 +1,57 @@
+[project]
+name = "swipedeck"
+version = "0.1.0"
+description = "SwipeDeck API — Tinder-style dating app backend"
+requires-python = ">=3.12"
+dependencies = [
+    # Web framework
+    "fastapi[standard]>=0.115.0",       # ASGI web framework with Pydantic v2
+    "uvicorn[standard]>=0.30.0",        # ASGI server
+    # Database
+    "sqlalchemy[asyncio]>=2.0.30",      # Async ORM
+    "asyncpg>=0.29.0",                  # PostgreSQL async driver
+    "alembic>=1.13.0",                  # Database migrations
+    # Auth & Security
+    "argon2-cffi>=23.1.0",             # Argon2id password hashing (OWASP recommended)
+    "pyjwt>=2.8.0",                    # JWT token encoding/decoding
+    # Config & Logging
+    "pydantic-settings>=2.2.0",        # Settings management from env
+    "structlog>=24.1.0",               # Structured JSON logging
+    # File handling
+    "python-magic-bin>=0.4.14",        # Magic-byte file type detection (Windows compatible)
+    "Pillow>=10.3.0",                  # Image processing, EXIF stripping
+    # Utilities
+    "python-multipart>=0.0.9",         # Form/file upload parsing for FastAPI
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",                   # Async test client for FastAPI
+    "ruff>=0.4.0",                     # Linter + formatter
+    "mypy>=1.10.0",                    # Type checking
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "S", "B", "A", "C4", "SIM"]
+ignore = ["S101"]  # Allow assert in tests
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
